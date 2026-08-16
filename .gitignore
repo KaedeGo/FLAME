@@ -1,0 +1,64 @@
+# Python caches, environments, and test reports
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+
+# Notebook and editor state
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Restricted clinical data and generated experiment output
+src/flame_ehr/dataset/**/data/
+/data/
+/prepared-data/
+/mimic3-benchmark/
+/mimic4-benchmark/
+/eicu-crd/
+data_prediction_26f/
+predict/
+output_eicu/
+output_mimic3/
+output_mimic4/
+outputs/
+results/
+runs/
+checkpoints/
+wandb/
+mlruns/
+*.log
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.parquet
+*.feather
+*.sqlite
+*.db

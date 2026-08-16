@@ -1,0 +1,43 @@
+"""Public FLAME model API."""
+
+from flame_ehr.models.flame.flame_model import (
+    FLAME,
+    FLAME_ABLATION_TYPES,
+    FLAME_ARCHITECTURES,
+    FLAME_CONCAT,
+    FLAME_MASK,
+    FLAME_MIE,
+    FLAME_MPF,
+    FLAME_STE,
+    FLAME_TF,
+    FLAME_TRAINING_ABLATIONS,
+    FLAME_ZERO,
+    FLAMEOutput,
+    MINE,
+    SENS,
+    MutualInformationEstimator,
+    SensitiveAttributeModel,
+    build_flame_model,
+    get_flame_model_class,
+)
+
+__all__ = [
+    "FLAME",
+    "FLAME_ABLATION_TYPES",
+    "FLAME_ARCHITECTURES",
+    "FLAME_CONCAT",
+    "FLAME_MASK",
+    "FLAME_MIE",
+    "FLAME_MPF",
+    "FLAME_STE",
+    "FLAME_TF",
+    "FLAME_TRAINING_ABLATIONS",
+    "FLAME_ZERO",
+    "FLAMEOutput",
+    "MINE",
+    "SENS",
+    "MutualInformationEstimator",
+    "SensitiveAttributeModel",
+    "build_flame_model",
+    "get_flame_model_class",
+]

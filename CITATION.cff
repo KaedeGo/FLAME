@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: >-
+  If you use FLAME, please cite the manuscript and this software release.
+title: FLAME
+abstract: >-
+  Fairness-aware clinical risk prediction from longitudinal electronic health
+  records using structured missingness modelling and low-rank adversarial
+  adaptation.
+type: software
+authors:
+  - family-names: Wu
+    given-names: Feng
+  - family-names: Wang
+    given-names: Fuying
+  - family-names: Huang
+    given-names: Yanyan
+  - family-names: Bae
+    given-names: Kyongtae Ty
+  - family-names: Yu
+    given-names: Lequan
+repository-code: https://github.com/KaedeGo/FLAME
+url: https://github.com/KaedeGo/FLAME
+license: MIT
+version: 0.1.0
+date-released: 2026-08-16
+preferred-citation:
+  type: article
+  title: >-
+    Modelling structured missingness for fairness-aware clinical risk
+    prediction from electronic health records
+  authors:
+    - family-names: Wu
+      given-names: Feng
+    - family-names: Wang
+      given-names: Fuying
+    - family-names: Huang
+      given-names: Yanyan
+    - family-names: Bae
+      given-names: Kyongtae Ty
+    - family-names: Yu
+      given-names: Lequan
+  year: 2026

@@ -1,0 +1,53 @@
+name: quality
+
+on:
+  push: {}
+  pull_request: {}
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install package and formatting tools
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: Build and install wheel
+        run: |
+          python -m build --wheel
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+      - name: Check command-line interface
+        run: |
+          flame-ehr --help
+          flame-ehr --config configs/experiments/eicu-ihm.yaml --dry-run
+      - name: Check maintained Python formatting
+        run: >-
+          black --check
+          src/flame_ehr/config.py
+          src/flame_ehr/data_contract.py
+          src/flame_ehr/dataset/outcomes.py
+          src/flame_ehr/dataset/splitting.py
+          src/flame_ehr/evaluation.py
+          src/flame_ehr/fairness_metrics.py
+          src/flame_ehr/main.py
+          src/flame_ehr/models/components.py
+          src/flame_ehr/models/flame/flame_loss.py
+          src/flame_ehr/models/flame/flame_model.py
+          src/flame_ehr/models/flame/modules.py
+          src/flame_ehr/models/lora.py
+          src/flame_ehr/models/specs.py
+          src/flame_ehr/results.py
+          src/flame_ehr/trainers/flame_trainer.py
+          src/flame_ehr/dataset/mimic3/mimic3models/readers.py
+          src/flame_ehr/dataset/mimic4/mimic4models/readers.py
+      - name: Check shell syntax
+        run: bash -n src/flame_ehr/scripts/train.sh
+      - name: Compile package
+        run: python -m compileall -q src/flame_ehr

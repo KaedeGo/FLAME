@@ -1,0 +1,10 @@
+name: FLAME
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pytorch>=2.0
+  - pip:
+      - -e .[dev]
